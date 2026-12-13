@@ -4,43 +4,440 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RoboFlox – Make Roblox more fun to play!</title>
-<meta name="description" content="RoboFlox is a black-and-pink launcher for Roblox on Windows: custom cursors, animated launch screen, graphics options and more.">
+<meta name="description" content="RoboFlox is a free, open-source launcher for Roblox on Windows. Load your own cursor, get an animated launch screen, retro sounds, graphics options and more – in black and pink.">
+<meta property="og:title" content="RoboFlox – Make Roblox more fun to play!">
+<meta property="og:description" content="A free, open-source launcher for Roblox on Windows: custom cursors, animated launch screen, graphics and in-game options.">
+<meta property="og:image" content="https://winesurfer99.github.io/roboflox/img/launch-screen.png">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0A0A0D">
 <link rel="icon" href="logo.png">
 <style>
-  :root { --bg:#0A0A0D; --surface:#16161D; --border:#2A2A36; --text:#F5F5F8; --muted:#A3A3B8; --accent:#FF2E93; --on-accent:#0A0A0D; }
-  * { box-sizing: border-box; }
-  body { margin:0; min-height:100vh; background: radial-gradient(1200px 600px at 80% -10%, #3A0F26, transparent), var(--bg); color:var(--text);
-         font-family: "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif; display:flex; flex-direction:column; align-items:center; }
-  main { max-width: 760px; padding: 72px 24px 40px; text-align:center; }
-  img { width:128px; height:128px; }
-  h1 { font-size: 56px; margin: 16px 0 4px; letter-spacing:-1px; } h1 span { color: var(--accent); }
-  .tag { font-size: 20px; color: var(--muted); margin: 0 0 32px; }
-  .btn { display:inline-block; background: linear-gradient(135deg,#FF2E93,#B0105F); color: var(--on-accent); font-weight:700; text-decoration:none;
-         padding: 14px 28px; border-radius: 999px; font-size: 17px; }
-  .btn:focus-visible { outline: 2px solid #FF7AC0; outline-offset: 3px; }
-  .small { color: var(--muted); font-size: 14px; margin-top: 12px; }
-  ul { list-style:none; padding:0; display:grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap:10px; margin: 40px 0; text-align:left; }
-  li { background: var(--surface); border:1px solid var(--border); border-radius:14px; padding:14px 16px; color: var(--muted); }
-  li b { color: var(--text); display:block; margin-bottom:2px; }
-  footer { color: var(--muted); font-size: 13px; padding: 24px; text-align:center; }
-  a { color: #FF6BB5; }
+  :root {
+    --bg:#0A0A0D; --bg2:#101016; --surface:#16161D; --surface2:#1E1E28; --border:#2A2A36;
+    --text:#F5F5F8; --muted:#A3A3B8; --accent:#FF2E93; --accent-2:#FF5AAA; --accent-text:#FF6BB5;
+    --accent-soft:#3A0F26; --on-accent:#0A0A0D; --ring:#FF7AC0;
+    --radius:16px; --max:1120px;
+    --display:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,sans-serif;
+    --body:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif;
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 var(--body); -webkit-font-smoothing:antialiased; }
+  a { color:var(--accent-text); }
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline:2px solid var(--ring); outline-offset:3px; border-radius:8px; }
+  img { max-width:100%; height:auto; display:block; }
+  .wrap { max-width:var(--max); margin:0 auto; padding:0 24px; }
+  .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+
+  /* nav */
+  header.nav { position:sticky; top:0; z-index:10; background:rgba(10,10,13,.82); backdrop-filter:blur(10px); border-bottom:1px solid var(--border); }
+  header.nav .wrap { display:flex; align-items:center; gap:24px; height:64px; }
+  .brand { display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--text); font:700 20px var(--display); }
+  .brand img { width:32px; height:32px; }
+  .brand b { color:var(--accent); }
+  nav.links { margin-left:auto; display:flex; gap:22px; align-items:center; }
+  nav.links a { color:var(--muted); text-decoration:none; font-size:15px; }
+  nav.links a:hover { color:var(--text); }
+  .btn { display:inline-flex; align-items:center; gap:10px; text-decoration:none; font-weight:650; border-radius:999px; padding:12px 22px; transition:transform .12s, box-shadow .2s; }
+  .btn-primary { background:linear-gradient(135deg,var(--accent),#B0105F); color:var(--on-accent); }
+  .btn-primary:hover { box-shadow:0 0 0 1px rgba(255,46,147,.5), 0 0 24px rgba(255,46,147,.45); transform:translateY(-1px); }
+  .btn-ghost { color:var(--text); border:1px solid var(--border); background:var(--surface); }
+  .btn-ghost:hover { border-color:var(--accent); }
+  .btn-sm { padding:8px 16px; font-size:14px; }
+  @media (max-width:760px){ nav.links a:not(.btn){ display:none; } }
+
+  /* hero */
+  .hero { position:relative; overflow:hidden; padding:80px 0 64px; }
+  .hero::before { content:""; position:absolute; inset:-30% -10% auto auto; width:900px; height:900px; border-radius:50%;
+    background:radial-gradient(closest-side, rgba(255,46,147,.35), rgba(176,16,95,.15) 55%, transparent 75%); filter:blur(30px); pointer-events:none; }
+  .hero .wrap { position:relative; display:grid; grid-template-columns:1.05fr .95fr; gap:48px; align-items:center; }
+  @media (max-width:900px){ .hero .wrap { grid-template-columns:1fr; } }
+  .eyebrow { display:inline-block; background:var(--accent-soft); color:var(--accent-text); font-size:13px; font-weight:650; letter-spacing:.04em; text-transform:uppercase; padding:6px 12px; border-radius:999px; }
+  h1 { font:800 clamp(40px,6vw,68px)/1.04 var(--display); letter-spacing:-.02em; margin:18px 0 16px; }
+  h1 .pink { background:linear-gradient(135deg,var(--accent-2),var(--accent)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .lead { font-size:19px; color:var(--muted); max-width:560px; margin:0 0 28px; }
+  .lead strong { color:var(--text); font-weight:600; }
+  .cta { display:flex; gap:12px; flex-wrap:wrap; }
+  .meta { color:var(--muted); font-size:14px; margin-top:14px; }
+  .hero-art { position:relative; }
+  .hero-art .shot-main { border-radius:14px; border:1px solid var(--border); box-shadow:0 30px 80px rgba(0,0,0,.6); }
+  .hero-art .shot-float { position:absolute; width:62%; left:-8%; bottom:-14%; border-radius:12px; border:1px solid rgba(255,46,147,.5);
+    box-shadow:0 0 0 1px rgba(255,46,147,.25), 0 24px 60px rgba(0,0,0,.7), 0 0 40px rgba(255,46,147,.25); }
+  @media (max-width:900px){ .hero-art .shot-float { position:static; width:80%; margin:-40px auto 0; } }
+
+  /* sections */
+  section { padding:88px 0; }
+  section.alt { background:var(--bg2); border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+  h2 { font:750 clamp(30px,4vw,42px)/1.15 var(--display); letter-spacing:-.015em; margin:0 0 14px; }
+  .section-intro { color:var(--muted); font-size:18px; max-width:720px; margin:0 0 44px; }
+  .bar { width:48px; height:4px; border-radius:2px; background:linear-gradient(90deg,var(--accent),#B0105F); margin-bottom:18px; }
+
+  /* what it is */
+  .explain { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  @media (max-width:860px){ .explain { grid-template-columns:1fr; } }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:24px; }
+  .card h3 { font:650 19px var(--display); margin:10px 0 6px; }
+  .card p { color:var(--muted); margin:0; }
+  .icon { width:44px; height:44px; border-radius:12px; display:grid; place-items:center; background:var(--accent-soft); color:var(--accent); }
+  .icon svg { width:24px; height:24px; }
+
+  /* features */
+  .feature { display:grid; grid-template-columns:1fr 1.15fr; gap:48px; align-items:center; margin-bottom:88px; }
+  .feature:last-child { margin-bottom:0; }
+  .feature.reverse .feature-text { order:2; }
+  @media (max-width:900px){ .feature, .feature.reverse { grid-template-columns:1fr; gap:24px; } .feature.reverse .feature-text { order:0; } }
+  .feature h3 { font:750 28px/1.2 var(--display); margin:0 0 12px; }
+  .feature p { color:var(--muted); margin:0 0 14px; }
+  .feature ul { margin:0; padding:0; list-style:none; }
+  .feature li { position:relative; padding-left:26px; margin:8px 0; color:var(--text); }
+  .feature li::before { content:""; position:absolute; left:2px; top:10px; width:8px; height:8px; border-radius:50%; background:var(--accent); box-shadow:0 0 10px rgba(255,46,147,.7); }
+  .shot { border-radius:14px; border:1px solid var(--border); box-shadow:0 24px 60px rgba(0,0,0,.55); }
+  .tag { display:inline-block; font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--accent-text); margin-bottom:8px; }
+
+  /* cursor diagram */
+  .cursor-demo { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:28px; display:grid; grid-template-columns:1fr auto 1fr; gap:20px; align-items:center; }
+  .cursor-demo figure { margin:0; text-align:center; }
+  .cursor-demo figcaption { color:var(--muted); font-size:14px; margin-top:10px; }
+  .arrow-sep { color:var(--accent); font-size:28px; }
+  @media (max-width:640px){ .cursor-demo { grid-template-columns:1fr; } .arrow-sep { transform:rotate(90deg); justify-self:center; } }
+  .formats { display:flex; gap:8px; flex-wrap:wrap; margin:14px 0 0; }
+  .chip { font:600 13px var(--body); background:var(--surface2); border:1px solid var(--border); color:var(--text); padding:4px 10px; border-radius:999px; }
+
+  /* steps */
+  .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; counter-reset:step; }
+  @media (max-width:860px){ .steps { grid-template-columns:1fr; } }
+  .step { position:relative; padding-top:56px; }
+  .step::before { counter-increment:step; content:counter(step); position:absolute; top:22px; left:24px; width:36px; height:36px; border-radius:50%;
+    display:grid; place-items:center; font:800 16px var(--display); color:var(--on-accent); background:linear-gradient(135deg,var(--accent),#B0105F); }
+  .step h3 { margin-top:20px; }
+  kbd { font:600 13px Consolas,monospace; background:var(--surface2); border:1px solid var(--border); border-bottom-width:2px; border-radius:6px; padding:1px 6px; }
+  .note { margin-top:20px; background:var(--accent-soft); border:1px solid rgba(255,46,147,.35); border-radius:12px; padding:14px 18px; color:var(--text); font-size:15px; }
+
+  /* requirements */
+  .reqs { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+  @media (max-width:860px){ .reqs { grid-template-columns:1fr 1fr; } }
+  .req { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:18px; }
+  .req b { display:block; font-size:15px; } .req span { color:var(--muted); font-size:14px; }
+
+  /* faq */
+  .faq { max-width:820px; }
+  details { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:0 20px; margin-bottom:10px; }
+  details[open] { border-color:rgba(255,46,147,.45); }
+  summary { cursor:pointer; list-style:none; padding:18px 30px 18px 0; font-weight:650; font-size:17px; position:relative; }
+  summary::-webkit-details-marker { display:none; }
+  summary::after { content:"+"; position:absolute; right:0; top:14px; font-size:24px; color:var(--accent); transition:transform .2s; }
+  details[open] summary::after { transform:rotate(45deg); }
+  details p, details ul { color:var(--muted); margin:0 0 18px; }
+  details li { margin:4px 0; }
+
+  /* final cta + footer */
+  .final { text-align:center; padding:96px 0; background:radial-gradient(600px 300px at 50% 0%, rgba(255,46,147,.22), transparent 70%); }
+  .final img { width:96px; height:96px; margin:0 auto 16px; }
+  .final .cta { justify-content:center; }
+  footer { border-top:1px solid var(--border); padding:32px 0; color:var(--muted); font-size:14px; }
+  footer .wrap { display:flex; gap:24px; flex-wrap:wrap; justify-content:space-between; }
+  @media (prefers-reduced-motion: reduce){ html { scroll-behavior:auto; } .btn { transition:none; } }
 </style>
 </head>
 <body>
-<main>
-  <img src="logo.png" alt="RoboFlox logo">
-  <h1>Robo<span>Flox</span></h1>
-  <p class="tag">Make Roblox more fun to play!</p>
-  <a class="btn" href="https://github.com/winesurfer99/roboflox/releases/latest">Download for Windows</a>
-  <p class="small">Windows 10 or later · needs the .NET 6 Desktop Runtime (x64)</p>
-  <ul>
-    <li><b>Your own cursor</b>Load any .png, .cur or .ani – the click point is lined up for you.</li>
-    <li><b>Animated launch screen</b>A pink aurora and Robo the mascot while Roblox gets ready.</li>
-    <li><b>Classic touches</b>Retro cursors and sounds, your own game font.</li>
-    <li><b>Graphics &amp; in-game options</b>Set lighting, FPS limit and menu options before you play.</li>
-  </ul>
-  <p class="small">Source code and releases: <a href="https://github.com/winesurfer99/roboflox">github.com/winesurfer99/roboflox</a></p>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="RoboFlox home"><img src="logo.png" alt="" width="32" height="32"><span>Robo<b>Flox</b></span></a>
+    <nav class="links" aria-label="Main">
+      <a href="#what">What it is</a>
+      <a href="#features">Features</a>
+      <a href="#how">How to start</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://github.com/winesurfer99/roboflox">GitHub</a>
+      <a class="btn btn-primary btn-sm" href="https://github.com/winesurfer99/roboflox/releases/latest/download/RoboFlox.exe">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Free &amp; open source · Windows</span>
+      <h1 id="hero-title">Make Roblox <span class="pink">more fun</span> to play!</h1>
+      <p class="lead"><strong>RoboFlox</strong> is a launcher that starts Roblox for you – and lets you make it yours along the way:
+        your own mouse cursor, a playful animated launch screen, retro sounds, sharper graphics and handy shortcuts.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://github.com/winesurfer99/roboflox/releases/latest/download/RoboFlox.exe">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg>
+          Download RoboFlox
+        </a>
+        <a class="btn btn-ghost" href="#what">See how it works</a>
+      </div>
+      <p class="meta">Version 1.0.0 · Windows 10/11 · 12 MB · no account needed</p>
+    </div>
+    <div class="hero-art">
+      <img class="shot-main" src="img/settings-customize.png" width="1080" height="700" alt="The RoboFlox settings window on the Customize page, in black and pink.">
+      <img class="shot-float" src="img/launch-screen.png" width="520" height="320" alt="The RoboFlox launch screen with the Robo mascot, shown while Roblox opens.">
+    </div>
+  </div>
+</section>
+
+<!-- WHAT IT IS -->
+<section id="what" class="alt" aria-labelledby="what-title">
+  <div class="wrap">
+    <div class="bar"></div>
+    <h2 id="what-title">What is RoboFlox?</h2>
+    <p class="section-intro">When you click <strong>Play</strong> on the Roblox website, Windows normally opens the official Roblox launcher.
+      With RoboFlox installed, RoboFlox opens instead. It does the same job – and adds a few extras before handing over to the game.</p>
+    <div class="explain">
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></div>
+        <h3>1. Keeps Roblox up to date</h3>
+        <p>It checks for the latest Roblox version and downloads it straight from Roblox's own servers, just like the official launcher.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 4 5 5L9 20H4v-5z"/><path d="m13 6 5 5"/></svg></div>
+        <h3>2. Applies your touches</h3>
+        <p>Your cursor, sounds, font and graphics choices are copied into your local copy of Roblox, so they're ready the moment the game starts.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></div>
+        <h3>3. Starts the game</h3>
+        <p>Then it launches Roblox and steps aside. RoboFlox never reads or changes the game while you're playing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features" aria-labelledby="features-title">
+  <div class="wrap">
+    <div class="bar"></div>
+    <h2 id="features-title">What you can do with it</h2>
+    <p class="section-intro">Everything is optional and lives in one tidy settings window. Turn on only what you like.</p>
+
+    <article class="feature">
+      <div class="feature-text">
+        <span class="tag">Customize</span>
+        <h3>Use any cursor you like</h3>
+        <p>Pick <em>Custom…</em> in the cursor menu and choose a file from your PC. RoboFlox turns it into the texture Roblox uses – no image editing needed.</p>
+        <ul>
+          <li>Works with standard Windows cursors, PNG images and animated cursors (the first frame is used, as Roblox doesn't animate cursors).</li>
+          <li>The click point is lined up for you, so you click exactly where the tip of your cursor points.</li>
+          <li>Prefer a classic look? Two retro cursors are built in.</li>
+        </ul>
+        <div class="formats" aria-label="Supported formats"><span class="chip">.png</span><span class="chip">.cur</span><span class="chip">.ani</span></div>
+      </div>
+      <div>
+        <div class="cursor-demo" role="img" aria-label="Diagram: your cursor file, with its click point at the tip, becomes a Roblox texture with the click point moved to the centre.">
+          <figure>
+            <svg width="120" height="120" viewBox="0 0 120 120" aria-hidden="true">
+              <rect x="1" y="1" width="118" height="118" rx="12" fill="#0A0A0D" stroke="#2A2A36"/>
+              <path d="M30 22 L30 78 L44 64 L54 86 L62 82 L52 61 L70 61 Z" fill="#FF2E93" stroke="#F5F5F8" stroke-width="3" stroke-linejoin="round"/>
+              <circle cx="30" cy="22" r="6" fill="none" stroke="#7AB8FF" stroke-width="2.5"/>
+            </svg>
+            <figcaption>Your file – click point at the tip</figcaption>
+          </figure>
+          <div class="arrow-sep" aria-hidden="true">➜</div>
+          <figure>
+            <svg width="120" height="120" viewBox="0 0 120 120" aria-hidden="true">
+              <rect x="1" y="1" width="118" height="118" rx="12" fill="#0A0A0D" stroke="#2A2A36"/>
+              <line x1="60" y1="8" x2="60" y2="112" stroke="#7AB8FF" stroke-opacity=".35" stroke-dasharray="4 4"/>
+              <line x1="8" y1="60" x2="112" y2="60" stroke="#7AB8FF" stroke-opacity=".35" stroke-dasharray="4 4"/>
+              <path d="M60 60 L60 96 L69 87 L75 101 L80 99 L74 85 L86 85 Z" fill="#FF2E93" stroke="#F5F5F8" stroke-width="2.5" stroke-linejoin="round"/>
+              <circle cx="60" cy="60" r="5" fill="none" stroke="#7AB8FF" stroke-width="2.5"/>
+            </svg>
+            <figcaption>Roblox texture – click point centred</figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+    <article class="feature reverse">
+      <div class="feature-text">
+        <span class="tag">Style</span>
+        <h3>A launch screen with personality</h3>
+        <p>While Roblox gets ready, you're greeted by a softly moving pink aurora and Robo, our little mascot, who breathes, blinks and waves.
+          In December it even snows.</p>
+        <ul>
+          <li>Prefer nostalgia? Switch to retro 2008, 2011 or classic Roblox styles.</li>
+          <li>Give the launch window your own title and icon.</li>
+          <li>Build a completely custom launch screen with a simple XML theme editor.</li>
+        </ul>
+      </div>
+      <div>
+        <img class="shot" src="img/launch-screen.png" width="520" height="320" loading="lazy" alt="Animated RoboFlox launch screen saying 'Opening Roblox…' with the Robo mascot." style="margin:0 auto">
+      </div>
+    </article>
+
+    <article class="feature">
+      <div class="feature-text">
+        <span class="tag">Customize</span>
+        <h3>Classic sounds, custom fonts, old-school touches</h3>
+        <p>Bring back a bit of early-Roblox charm or simply make the game look the way you want.</p>
+        <ul>
+          <li>Retro character sounds for jumps and footsteps.</li>
+          <li>The classic avatar editor backdrop from before 2020.</li>
+          <li>Replace the in-game font with one of your own.</li>
+          <li>Drop your own replacement files into a single folder for anything else.</li>
+        </ul>
+      </div>
+      <div>
+        <img class="shot" src="img/settings-customize.png" width="1080" height="700" loading="lazy" alt="Customize page: cursor, classic avatar editor backdrop, retro character sounds and game font.">
+      </div>
+    </article>
+
+    <article class="feature reverse">
+      <div class="feature-text">
+        <span class="tag">Graphics · In-game</span>
+        <h3>Sharper graphics, set before you join</h3>
+        <p>Choose how Roblox draws the game and set your menu options from RoboFlox, instead of fiddling with them in every session.</p>
+        <ul>
+          <li>Pick the graphics engine (DirectX 10/11 or Vulkan), lighting style and edge smoothing.</li>
+          <li>Keep full sharpness when Windows scales your screen.</li>
+          <li>Raise the FPS limit, set camera speed, text size and graphics level.</li>
+        </ul>
+        <p style="font-size:14px">Roblox only accepts engine settings from its own allowed list – RoboFlox sticks to it.</p>
+      </div>
+      <div>
+        <img class="shot" src="img/settings-graphics.png" width="1080" height="700" loading="lazy" alt="Graphics page with rendering and display options.">
+      </div>
+    </article>
+
+    <article class="feature">
+      <div class="feature-text">
+        <span class="tag">Play · Connect · Shortcuts</span>
+        <h3>Small things that save time</h3>
+        <ul>
+          <li><b>Update while you play</b> – new Roblox versions download in the background.</li>
+          <li><b>Tidy up</b> – old downloads and logs are cleared automatically.</li>
+          <li><b>Start with Roblox</b> – open other programs together with the game.</li>
+          <li><b>Favourite games on your desktop</b> – paste a game link, get an icon that starts it.</li>
+          <li><b>Italian and English</b>, in a single black-and-pink theme.</li>
+        </ul>
+      </div>
+      <div>
+        <img class="shot" src="img/settings-play.png" width="1080" height="700" loading="lazy" alt="Play page with launch, update and cleanup options.">
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- HOW TO START -->
+<section id="how" class="alt" aria-labelledby="how-title">
+  <div class="wrap">
+    <div class="bar"></div>
+    <h2 id="how-title">Get started in a minute</h2>
+    <p class="section-intro">A short setup of a couple of clicks. No admin rights, no account.</p>
+    <div class="steps">
+      <div class="card step">
+        <h3>Download and run</h3>
+        <p>Open <b>RoboFlox.exe</b>, choose your language and click through the short setup. It installs in your user folder and adds icons to your desktop and Start menu.</p>
+      </div>
+      <div class="card step">
+        <h3>Make it yours</h3>
+        <p>Open the settings, pick a cursor, a launch screen and anything else you fancy, then press <b>Save</b>.</p>
+      </div>
+      <div class="card step">
+        <h3>Play as usual</h3>
+        <p>Click <b>Play</b> on roblox.com or use the RoboFlox icon. The first launch downloads Roblox, so give it a minute.</p>
+      </div>
+    </div>
+    <p class="note"><b>Windows may show a blue "Windows protected your PC" box</b> the first time, because RoboFlox is a new app without a paid code-signing certificate.
+      Click <b>More info</b> → <b>Run anyway</b>. Every release is built publicly by GitHub from the source code in the repository.</p>
+  </div>
+</section>
+
+<!-- REQUIREMENTS -->
+<section aria-labelledby="req-title">
+  <div class="wrap">
+    <div class="bar"></div>
+    <h2 id="req-title">What you need</h2>
+    <p class="section-intro">RoboFlox is small and light – if Roblox runs on your PC, RoboFlox will too.</p>
+    <div class="reqs">
+      <div class="req"><b>Windows 10 or 11</b><span>64-bit</span></div>
+      <div class="req"><b>.NET 6 Desktop Runtime</b><span>x64 – <a href="https://dotnet.microsoft.com/download/dotnet/6.0">free from Microsoft</a></span></div>
+      <div class="req"><b>About 1 GB free</b><span>for Roblox itself</span></div>
+      <div class="req"><b>Internet connection</b><span>to download Roblox and updates</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="alt" aria-labelledby="faq-title">
+  <div class="wrap">
+    <div class="bar"></div>
+    <h2 id="faq-title">Questions, answered honestly</h2>
+    <div class="faq">
+      <details>
+        <summary>Is RoboFlox made by Roblox?</summary>
+        <p>No. RoboFlox is an independent, community project and is not affiliated with, endorsed by or sponsored by Roblox Corporation.</p>
+      </details>
+      <details>
+        <summary>Can I get banned for using it?</summary>
+        <p>RoboFlox does not inject code, read the game's memory or change anything while you play. It only swaps local files Roblox already uses
+          (like the cursor image or sounds) and uses settings Roblox allows. Roblox doesn't officially support third-party launchers, though,
+          so – as with any unofficial tool – you use it at your own discretion.</p>
+      </details>
+      <details>
+        <summary>Does it collect my data?</summary>
+        <p>No. RoboFlox has no analytics and no tracking. It connects to:</p>
+        <ul>
+          <li>Roblox's servers, to download and start the game;</li>
+          <li>GitHub, to check for RoboFlox updates and read its settings file;</li>
+          <li>only if you turn those options on: <b>rovalra.com</b> to show where your server is, and <b>ipinfo.io</b> to pick the closest server.</li>
+        </ul>
+      </details>
+      <details>
+        <summary>Does it need my Roblox password?</summary>
+        <p>Never. RoboFlox doesn't ask for your password. An optional setting lets it reuse your existing Roblox login on this PC for account-related features; it's off by default and the login never leaves your computer except to talk to Roblox.</p>
+      </details>
+      <details>
+        <summary>Why does Windows warn me when I open it?</summary>
+        <p>Windows SmartScreen warns about new apps that aren't signed with a paid certificate. RoboFlox's code is public and every release is built automatically by GitHub from it.
+          Click <b>More info</b> → <b>Run anyway</b>. Only download RoboFlox from this website or the GitHub repository.</p>
+      </details>
+      <details>
+        <summary>Will my cursor or effects work in full screen?</summary>
+        <p>Yes – the cursor, sounds and fonts are part of Roblox itself once applied, so they work in every window mode.</p>
+      </details>
+      <details>
+        <summary>How do I go back to the normal Roblox launcher?</summary>
+        <p>Open Windows <b>Settings → Apps → Installed apps</b>, find <b>RoboFlox</b> and choose <b>Uninstall</b>. Roblox links go back to the official launcher if it's installed.</p>
+      </details>
+      <details>
+        <summary>Where are my files and settings stored?</summary>
+        <p>In <kbd>%LocalAppData%\RoboFlox</kbd>. Your custom cursor, sounds and fonts live in the <kbd>Modifications</kbd> folder inside it.</p>
+      </details>
+      <details>
+        <summary>Is it free? Can I see the code?</summary>
+        <p>Yes and yes. RoboFlox is free and open source under the MIT License. The full source code, release notes and issue tracker are on
+          <a href="https://github.com/winesurfer99/roboflox">GitHub</a>. Found a bug? <a href="https://github.com/winesurfer99/roboflox/issues/new">Tell us</a>.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final" aria-labelledby="final-title">
+  <div class="wrap">
+    <img src="logo.png" alt="" width="96" height="96">
+    <h2 id="final-title">Ready to make Roblox yours?</h2>
+    <p class="section-intro" style="margin:0 auto 28px">Download RoboFlox, pick your style, and press Play.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="https://github.com/winesurfer99/roboflox/releases/latest/download/RoboFlox.exe">Download RoboFlox</a>
+      <a class="btn btn-ghost" href="https://github.com/winesurfer99/roboflox">View on GitHub</a>
+    </div>
+  </div>
+</section>
+
 </main>
-<footer>RoboFlox is not affiliated with Roblox Corporation. "Roblox" is a trademark of Roblox Corporation.</footer>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 winesurfer99 · RoboFlox is released under the <a href="https://github.com/winesurfer99/roboflox/blob/main/LICENSE">MIT License</a>.</span>
+    <span>Not affiliated with Roblox Corporation. "Roblox" is a trademark of Roblox Corporation.</span>
+  </div>
+</footer>
+
 </body>
 </html>
