@@ -89,13 +89,9 @@
 
   /* ---------- section scaffolding: big outlined index numbers ---------- */
   section { padding:96px 0; border-bottom:2px solid var(--line); }
-  .head { display:grid; grid-template-columns:auto 1fr; gap:24px; align-items:end; margin-bottom:48px; }
-  .num { font:900 clamp(64px,9vw,120px)/.8 var(--head); letter-spacing:-.02em;
-    /* outline without the inner overlap lines of heavy fonts: stroke painted first, fill in the page colour on top */
-    color:var(--bg); -webkit-text-stroke:4px var(--pink); paint-order:stroke fill; }
+  .head { margin-bottom:48px; }
   h2 { font:900 clamp(30px,4vw,46px)/1.05 var(--head); letter-spacing:-.02em; margin:0 0 10px; }
   .head p { margin:0; color:var(--dim); font-size:18px; max-width:640px; }
-  @media (max-width:640px){ .head { grid-template-columns:1fr; gap:6px; } }
 
   /* ---------- 01 how it fits ---------- */
   .flow { display:grid; grid-template-columns:1fr 60px 1fr 60px 1fr; align-items:stretch; }
@@ -218,7 +214,6 @@
 <section id="fit" aria-labelledby="t-fit">
   <div class="wrap">
     <div class="head">
-      <div class="num" aria-hidden="true">01</div>
       <div>
         <h2 id="t-fit">Where RoboFlox fits in</h2>
         <p>It takes the place of the small program that opens when you press Play on roblox.com. Three quick jobs, then it gets out of your way.</p>
@@ -246,7 +241,6 @@
 <section id="journey" aria-labelledby="t-journey">
   <div class="wrap">
     <div class="head">
-      <div class="num" aria-hidden="true">02</div>
       <div>
         <h2 id="t-journey">One game, start to finish</h2>
         <p>Here's what changes at each moment of a play session. Every option is off until you switch it on.</p>
@@ -312,7 +306,6 @@
 <section id="cursor" aria-labelledby="t-cursor">
   <div class="wrap">
     <div class="head">
-      <div class="num" aria-hidden="true">03</div>
       <div>
         <h2 id="t-cursor">Spotlight: bring your own cursor</h2>
         <p>The feature we're proudest of – and the one you'll notice in every single click.</p>
@@ -353,7 +346,6 @@
 <section id="get" aria-labelledby="t-get">
   <div class="wrap">
     <div class="head">
-      <div class="num" aria-hidden="true">04</div>
       <div>
         <h2 id="t-get">Get it running</h2>
         <p>A couple of clicks. No admin password, no account to create.</p>
@@ -387,7 +379,6 @@
 <section id="notes" aria-labelledby="t-notes">
   <div class="wrap">
     <div class="head">
-      <div class="num" aria-hidden="true">05</div>
       <div>
         <h2 id="t-notes">Good to know</h2>
         <p>The fine print, kept short and straight.</p>
