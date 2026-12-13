@@ -1,0 +1,4 @@
+﻿<RoboFloxCustomBootstrapper Version="1" Height="320" Width="500" AllowTransparency="False" WindowBackdropType="Disable" WindowCornerPreference="Default">
+	<!-- Put UI elements here -->
+	<!-- Esempi e guida: https://github.com/winesurfer99/roboflox -->
+</RoboFloxCustomBootstrapper>

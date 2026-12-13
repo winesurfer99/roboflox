@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 200" width="760" height="200">
+  <title>RoboFlox</title>
+  <image href="logo-mark.svg" x="0" y="20" width="160" height="160"/>
+  <text x="184" y="128" font-family="Space Grotesk, Segoe UI Variable Display, Segoe UI, sans-serif" font-size="84" font-weight="700" letter-spacing="-2">
+    <tspan fill="#F5F5F8">Robo</tspan><tspan fill="#FF2E93">Flox</tspan>
+  </text>
+</svg>

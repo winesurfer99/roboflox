@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>RoboFlox</title>
+  <defs>
+    <linearGradient id="pink" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF5AAA"/>
+      <stop offset="1" stop-color="#B0105F"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF2E93"/>
+      <stop offset="1" stop-color="#B0105F"/>
+    </linearGradient>
+    <radialGradient id="eye" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.45" stop-color="#FF7AC0"/>
+      <stop offset="1" stop-color="#FF2E93" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- tile -->
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="#0A0A0D"/>
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="none" stroke="url(#rim)" stroke-width="6"/>
+  <!-- antenna -->
+  <rect x="123" y="42" width="10" height="30" rx="5" fill="url(#pink)"/>
+  <circle cx="128" cy="40" r="13" fill="#FF2E93"/>
+  <circle cx="124" cy="36" r="4" fill="#FFFFFF" opacity=".8"/>
+  <!-- ears -->
+  <rect x="36" y="112" width="22" height="52" rx="10" fill="url(#pink)"/>
+  <rect x="198" y="112" width="22" height="52" rx="10" fill="url(#pink)"/>
+  <!-- head -->
+  <rect x="52" y="70" width="152" height="138" rx="40" fill="url(#pink)"/>
+  <!-- visor -->
+  <rect x="70" y="100" width="116" height="62" rx="31" fill="#0A0A0D"/>
+  <!-- eyes -->
+  <circle cx="104" cy="131" r="20" fill="url(#eye)"/>
+  <circle cx="152" cy="131" r="20" fill="url(#eye)"/>
+  <circle cx="104" cy="131" r="8" fill="#FFFFFF"/>
+  <circle cx="152" cy="131" r="8" fill="#FFFFFF"/>
+  <!-- mouth / speaker -->
+  <rect x="104" y="178" width="48" height="8" rx="4" fill="#0A0A0D" opacity=".55"/>
+</svg>
