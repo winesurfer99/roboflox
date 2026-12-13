@@ -90,7 +90,9 @@
   /* ---------- section scaffolding: big outlined index numbers ---------- */
   section { padding:96px 0; border-bottom:2px solid var(--line); }
   .head { display:grid; grid-template-columns:auto 1fr; gap:24px; align-items:end; margin-bottom:48px; }
-  .num { font:900 clamp(64px,9vw,120px)/.8 var(--head); color:transparent; -webkit-text-stroke:2px var(--pink); letter-spacing:-.04em; }
+  .num { font:900 clamp(64px,9vw,120px)/.8 var(--head); letter-spacing:-.02em;
+    /* outline without the inner overlap lines of heavy fonts: stroke painted first, fill in the page colour on top */
+    color:var(--bg); -webkit-text-stroke:4px var(--pink); paint-order:stroke fill; }
   h2 { font:900 clamp(30px,4vw,46px)/1.05 var(--head); letter-spacing:-.02em; margin:0 0 10px; }
   .head p { margin:0; color:var(--dim); font-size:18px; max-width:640px; }
   @media (max-width:640px){ .head { grid-template-columns:1fr; gap:6px; } }
