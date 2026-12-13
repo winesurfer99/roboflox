@@ -1,4 +1,4 @@
-﻿using System.Collections.ObjectModel;
+using System.Collections.ObjectModel;
 
 namespace RoboFlox.Models.Persistable
 {
@@ -6,6 +6,21 @@ namespace RoboFlox.Models.Persistable
     {
         // uh
         public bool AllowCookieAccess { get; set; } = false;
+
+        // in-game effects (drawn in a see-through window above Roblox)
+        public bool EffectsEnabled { get; set; } = true;
+        public bool EffectClickBurst { get; set; } = true;
+        public ClickEffectStyle EffectClickStyle { get; set; } = ClickEffectStyle.Sparkles;
+        public bool EffectClickCombo { get; set; } = true;
+        public bool EffectJoinConfetti { get; set; } = true;
+        public bool EffectEmojiRain { get; set; } = true;
+        public EmojiRainSet EffectRainSet { get; set; } = EmojiRainSet.Seasonal;
+        public bool EffectMascotGreeting { get; set; } = true;
+        public int EffectBreakReminderMinutes { get; set; } = 0;
+        public bool EffectSounds { get; set; } = true;
+        public bool EffectClickSound { get; set; } = false;
+        public int EffectSoundVolume { get; set; } = 60;
+        public SeasonalTheme SeasonalTheme { get; set; } = SeasonalTheme.Auto;
 
         public BootstrapperStyle BootstrapperStyle { get; set; } = BootstrapperStyle.RoboAnimated;
         public BootstrapperIcon BootstrapperIcon { get; set; } = BootstrapperIcon.IconRoboFlox;

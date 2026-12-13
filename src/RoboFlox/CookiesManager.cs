@@ -73,6 +73,16 @@ namespace RoboFlox
             return null;
         }
 
+        /// <summary>
+        /// Forgets the cookie read earlier and reads it again, e.g. after the user signed in to Roblox again.
+        /// </summary>
+        public async Task ReloadCookies()
+        {
+            AuthCookie = string.Empty;
+            State = CookieState.Unknown;
+            await LoadCookies();
+        }
+
         public async Task LoadCookies()
         {
             const string LOG_IDENT = "CookiesManager::LoadCookies";
@@ -117,8 +127,9 @@ namespace RoboFlox
 
                 if (!authCookieMatch.Success)
                 {
-                    State = CookieState.Invalid;
-                    App.Logger.WriteLine(LOG_IDENT, "Regex failed for cookies");
+                    // only guest cookies: Roblox on this PC was never signed in to an account
+                    State = CookieState.NotFound;
+                    App.Logger.WriteLine(LOG_IDENT, "No account login in cookies (guest session only)");
                     return;
                 }
 

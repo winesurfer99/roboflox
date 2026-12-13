@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/winesurfer99/roboflox/releases/latest/download/RoboFlox.exe"><b>▸ Get RoboFlox 1.0</b></a>
+  <a href="https://github.com/winesurfer99/roboflox/releases/latest/download/RoboFlox.exe"><b>▸ Get RoboFlox 1.1</b></a>
   &nbsp;·&nbsp;
   <a href="https://winesurfer99.github.io/roboflox/">landing page</a>
   &nbsp;·&nbsp;
@@ -28,7 +28,7 @@ It takes the place of the small program that opens when you press Play on roblox
 
 ## `[ a game with it ]` One game, start to finish
 
-What changes at each moment of a play session. Every option is off until you switch it on.
+What changes at each moment of a play session. Game tweaks stay off until you switch them on; the fun effects start on and can be turned off in one click.
 
 ### `before you play` Make Roblox look and sound like you
 
@@ -57,6 +57,18 @@ A slow pink aurora, the RoboFlox logo and Robo, who breathes, blinks and waves w
 ▸ Full sharpness even when Windows enlarges your screen.<br>
 ▸ A higher FPS limit, camera speed, text size and graphics level.<br>
 ▸ Engine values stay within the list Roblox itself allows.
+
+### `while you play` Sparks, confetti and a robot friend
+
+<img src="docs/img/settings-effects.png" width="640" alt="Effects page, with icons raining in the preview box">
+
+▸ A pop of sparkles, hearts or stars wherever you click – and a giant COMBO every 10 quick clicks.<br>
+▸ Confetti the moment you join a game, and Robo waving hello with the game's name.<br>
+▸ **Ctrl+Shift+E** drops a shower of hearts, gems, robots or holiday pictures.<br>
+▸ Little sounds to match, or your own `.wav` / `.mp3` files. Holiday looks (winter, Halloween, Valentine's, spring, summer) switch on by themselves.<br>
+▸ An optional break reminder from Robo.
+
+Drawn in a see-through window above Roblox: the game itself is never touched, and only you see them.
 
 ### `after you play` Less clutter, faster next time
 

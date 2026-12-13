@@ -5,8 +5,8 @@
     <!-- RoboFlox navigation tile: icon on top, label always visible -->
     <Style x:Key="RoboNavItem" TargetType="{x:Type ui:NavigationItem}">
         <Setter Property="Width" Value="80" />
-        <Setter Property="Height" Value="62" />
-        <Setter Property="Margin" Value="0,0,0,6" />
+        <Setter Property="Height" Value="52" />
+        <Setter Property="Margin" Value="0,0,0,2" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="IconSize" Value="22" />
         <Setter Property="Focusable" Value="True" />

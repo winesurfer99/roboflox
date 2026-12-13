@@ -1,0 +1,118 @@
+<ui:UiPage x:Class="RoboFlox.UI.Elements.Settings.Pages.EffectsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      xmlns:controls="clr-namespace:RoboFlox.UI.Elements.Controls"
+      xmlns:dmodels="clr-namespace:RoboFlox.UI.ViewModels.Settings"
+      xmlns:robo="clr-namespace:RoboFlox.Robo.Localization"
+      mc:Ignorable="d"
+      d:DataContext="{d:DesignInstance dmodels:EffectsViewModel, IsDesignTimeCreatable=False}"
+      d:DesignHeight="900" d:DesignWidth="800"
+      Title="EffectsPage"
+      Scrollable="True">
+
+    <StackPanel Margin="0,0,14,14">
+
+        <controls:OptionControl Header="{x:Static robo:RoboText.FxMasterTitle}" Description="{x:Static robo:RoboText.FxMasterDesc}">
+            <ui:ToggleSwitch IsChecked="{Binding Enabled, Mode=TwoWay}" />
+        </controls:OptionControl>
+
+        <!-- preview -->
+        <TextBlock Text="{x:Static robo:RoboText.FxPreviewTitle}" Style="{StaticResource RoboSectionTitleWithDesc}" />
+        <TextBlock Margin="0,0,0,12" Text="{x:Static robo:RoboText.FxPreviewDesc}" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+
+        <Border x:Name="PreviewBox" Height="220" CornerRadius="10" ClipToBounds="True" Cursor="Hand"
+                BorderBrush="{DynamicResource RoboBorderBrush}" BorderThickness="1"
+                MouseLeftButtonDown="PreviewBox_MouseLeftButtonDown">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#1E0A18" Offset="0" />
+                    <GradientStop Color="#0A0A0D" Offset="1" />
+                </LinearGradientBrush>
+            </Border.Background>
+            <Grid>
+                <TextBlock Text="{x:Static robo:RoboText.FxPreviewHint}" HorizontalAlignment="Center" VerticalAlignment="Center"
+                           FontSize="18" FontWeight="SemiBold" Opacity="0.35" Foreground="{DynamicResource RoboTextBrush}" IsHitTestVisible="False" />
+                <Canvas x:Name="PreviewCanvas" IsHitTestVisible="False" />
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,10,10">
+                    <ui:Button Icon="Sparkle24" Content="{x:Static robo:RoboText.FxCombo}" Margin="0,0,6,0" Click="Combo_Click" />
+                    <ui:Button Icon="WeatherRainShowersDay24" Content="{x:Static robo:RoboText.FxRain}" Margin="0,0,6,0" Click="Rain_Click" />
+                    <ui:Button Icon="Gift24" Content="{x:Static robo:RoboText.FxConfetti}" Appearance="Primary" Click="Confetti_Click" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <StackPanel IsEnabled="{Binding Enabled}">
+
+            <TextBlock Text="{x:Static robo:RoboText.FxClickTitle}" Style="{StaticResource RoboSectionTitle}" />
+
+            <controls:OptionControl Header="{x:Static robo:RoboText.FxClickTitle}" Description="{x:Static robo:RoboText.FxClickDesc}">
+                <StackPanel Orientation="Horizontal">
+                    <ComboBox Width="170" Margin="0,0,12,0" ItemsSource="{Binding ClickStyles, Mode=OneTime}" DisplayMemberPath="Name"
+                              SelectedValuePath="Value" SelectedValue="{Binding ClickStyle, Mode=TwoWay}" />
+                    <ui:ToggleSwitch IsChecked="{Binding ClickBurst, Mode=TwoWay}" />
+                </StackPanel>
+            </controls:OptionControl>
+
+            <controls:OptionControl Header="{x:Static robo:RoboText.FxComboTitle}" Description="{x:Static robo:RoboText.FxComboDesc}">
+                <ui:ToggleSwitch IsChecked="{Binding ClickCombo, Mode=TwoWay}" />
+            </controls:OptionControl>
+
+            <TextBlock Text="{x:Static robo:RoboText.FxConfettiTitle}" Style="{StaticResource RoboSectionTitle}" />
+
+            <controls:OptionControl Header="{x:Static robo:RoboText.FxConfettiTitle}" Description="{x:Static robo:RoboText.FxConfettiDesc}">
+                <ui:ToggleSwitch IsChecked="{Binding JoinConfetti, Mode=TwoWay}" />
+            </controls:OptionControl>
+
+            <controls:OptionControl Header="{x:Static robo:RoboText.FxRainTitle}" Description="{x:Static robo:RoboText.FxRainDesc}">
+                <StackPanel Orientation="Horizontal">
+                    <ComboBox Width="170" Margin="0,0,12,0" ItemsSource="{Binding RainSets, Mode=OneTime}" DisplayMemberPath="Name"
+                              SelectedValuePath="Value" SelectedValue="{Binding RainSet, Mode=TwoWay}" />
+                    <ui:ToggleSwitch IsChecked="{Binding EmojiRain, Mode=TwoWay}" />
+                </StackPanel>
+            </controls:OptionControl>
+
+            <controls:OptionControl Header="{x:Static robo:RoboText.FxGreetingTitle}" Description="{x:Static robo:RoboText.FxGreetingDesc}">
+                <ui:ToggleSwitch IsChecked="{Binding MascotGreeting, Mode=TwoWay}" />
+            </controls:OptionControl>
+
+            <controls:OptionControl Header="{x:Static robo:RoboText.FxBreakTitle}" Description="{x:Static robo:RoboText.FxBreakDesc}">
+                <ComboBox Width="170" ItemsSource="{Binding BreakOptions, Mode=OneTime}" DisplayMemberPath="Name"
+                          SelectedValuePath="Value" SelectedValue="{Binding BreakMinutes, Mode=TwoWay}" />
+            </controls:OptionControl>
+
+            <TextBlock Text="{x:Static robo:RoboText.FxSoundsTitle}" Style="{StaticResource RoboSectionTitle}" />
+
+            <controls:OptionControl Header="{x:Static robo:RoboText.FxSoundsTitle}" Description="{x:Static robo:RoboText.FxSoundsDesc}">
+                <StackPanel Orientation="Horizontal">
+                    <ui:Button Icon="Speaker224" Content="{x:Static robo:RoboText.FxTest}" Margin="0,0,12,0" Command="{Binding TestSoundCommand}" />
+                    <ui:ToggleSwitch IsChecked="{Binding Sounds, Mode=TwoWay}" />
+                </StackPanel>
+            </controls:OptionControl>
+
+            <controls:OptionControl Header="{x:Static robo:RoboText.FxVolume}" IsEnabled="{Binding Sounds}">
+                <Slider Width="220" Minimum="0" Maximum="100" Value="{Binding Volume, Mode=TwoWay}" IsSnapToTickEnabled="True" TickFrequency="5" />
+            </controls:OptionControl>
+
+            <controls:OptionControl Header="{x:Static robo:RoboText.FxClickSound}" IsEnabled="{Binding Sounds}">
+                <ui:ToggleSwitch IsChecked="{Binding ClickSound, Mode=TwoWay}" />
+            </controls:OptionControl>
+
+            <controls:OptionControl Header="{x:Static robo:RoboText.FxSoundsFolder}" Description="{x:Static robo:RoboText.FxSoundsFolderDesc}">
+                <ui:Button Icon="FolderOpen24" Content="{x:Static robo:RoboText.FxSoundsFolder}" Command="{Binding OpenSoundsFolderCommand}" />
+            </controls:OptionControl>
+        </StackPanel>
+
+        <TextBlock Text="{x:Static robo:RoboText.FxSeasonTitle}" Style="{StaticResource RoboSectionTitle}" />
+
+        <controls:OptionControl Header="{x:Static robo:RoboText.FxSeasonTitle}" Description="{x:Static robo:RoboText.FxSeasonDesc}">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="{Binding SeasonNow}" VerticalAlignment="Center" Margin="0,0,12,0" Foreground="{DynamicResource RoboTextMutedBrush}" />
+                <ComboBox Width="190" ItemsSource="{Binding Seasons, Mode=OneTime}" DisplayMemberPath="Name"
+                          SelectedValuePath="Value" SelectedValue="{Binding Season, Mode=TwoWay}" SelectionChanged="Season_Changed" />
+            </StackPanel>
+        </controls:OptionControl>
+    </StackPanel>
+</ui:UiPage>

@@ -1,5 +1,6 @@
 ﻿using RoboFlox.AppData;
 using RoboFlox.Integrations;
+using RoboFlox.Robo.Effects;
 
 namespace RoboFlox
 {
@@ -14,6 +15,8 @@ namespace RoboFlox
         public readonly ActivityWatcher? ActivityWatcher;
 
         public readonly WindowManipulation? WindowManipulation;
+
+        public readonly EffectsOverlay? Effects;
 
         public Watcher()
         {
@@ -68,6 +71,20 @@ namespace RoboFlox
                         using var process = Process.GetProcessById(_watcherData.ProcessId);
                         process.CloseMainWindow();
                     };
+                }
+            }
+
+            if (App.Settings.Prop.EffectsEnabled)
+            {
+                try
+                {
+                    Effects = new EffectsOverlay(_watcherData.ProcessId, ActivityWatcher);
+                    Effects.Start();
+                }
+                catch (Exception ex)
+                {
+                    App.Logger.WriteLine(LOG_IDENT, "Could not start the effects overlay");
+                    App.Logger.WriteException(LOG_IDENT, ex);
                 }
             }
 
@@ -132,6 +149,15 @@ namespace RoboFlox
             App.Logger.WriteLine("Watcher::Dispose", "Disposing Watcher");
 
             _notifyIcon?.Dispose();
+
+            try
+            {
+                Effects?.Dispatcher.Invoke(Effects.Close);
+            }
+            catch (Exception ex)
+            {
+                App.Logger.WriteException("Watcher::Dispose", ex);
+            }
 
             App.State.Prop.WatcherRunning = false;
 

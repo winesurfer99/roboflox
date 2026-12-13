@@ -96,6 +96,8 @@
                     <ui:NavigationItem Content="{x:Static robo:RoboText.NavPlay}" PageType="{x:Type pages:BehaviourPage}" Icon="Play24" Tag="play" />
                     <ui:NavigationItem Content="{x:Static robo:RoboText.NavCustomize}" PageType="{x:Type pages:ModsPage}" Icon="Wand24" Tag="customize" />
                     <ui:NavigationItem Content="{x:Static robo:RoboText.NavStyle}" PageType="{x:Type pages:AppearancePage}" Icon="Color24" Tag="style" />
+                    <ui:NavigationItem Content="{x:Static robo:RoboText.NavEffects}" PageType="{x:Type pages:EffectsPage}" Icon="Sparkle24" Tag="effects" />
+                    <ui:NavigationItem Content="{x:Static robo:RoboText.NavAvatar}" PageType="{x:Type pages:AvatarPage}" Icon="PersonCircle24" Tag="avatar" />
                     <ui:NavigationItem x:Name="fastflags" Content="{x:Static robo:RoboText.NavGraphics}" PageType="{x:Type pages:FastFlagsPage}" Icon="Gauge24" Tag="graphics" />
                     <ui:NavigationItem x:Name="gbs" Content="{x:Static robo:RoboText.NavInGame}" PageType="{x:Type pages:GlobalSettingsPage}" Icon="Games24" Tag="ingame" />
                     <ui:NavigationItem Content="{x:Static robo:RoboText.NavConnections}" PageType="{x:Type pages:IntegrationsPage}" Icon="PlugConnected24" Tag="connections" />

@@ -1,0 +1,144 @@
+<ui:UiPage x:Class="RoboFlox.UI.Elements.Settings.Pages.AvatarPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      xmlns:dmodels="clr-namespace:RoboFlox.UI.ViewModels.Settings"
+      xmlns:robo="clr-namespace:RoboFlox.Robo.Localization"
+      mc:Ignorable="d"
+      d:DataContext="{d:DesignInstance dmodels:AvatarViewModel, IsDesignTimeCreatable=False}"
+      d:DesignHeight="600" d:DesignWidth="800"
+      Title="AvatarPage"
+      Scrollable="True">
+
+    <StackPanel Margin="0,0,14,14">
+
+        <!-- not connected yet -->
+        <Border Visibility="{Binding ConnectVisibility}" Padding="20" CornerRadius="8"
+                Background="{DynamicResource RoboSurfaceBrush}" BorderBrush="{DynamicResource RoboBorderBrush}" BorderThickness="1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <ui:SymbolIcon Grid.Column="0" Symbol="PersonCircle24" FontSize="36" Foreground="{DynamicResource RoboAccentBrush}" VerticalAlignment="Top" Margin="0,0,16,0" />
+                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                    <TextBlock Text="{x:Static robo:RoboText.AvatarConnectTitle}" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource RoboTextBrush}" />
+                    <TextBlock Text="{x:Static robo:RoboText.AvatarConnectDesc}" Margin="0,6,16,0" TextWrapping="Wrap" Foreground="{DynamicResource RoboTextMutedBrush}" />
+                </StackPanel>
+                <ui:Button Grid.Column="2" VerticalAlignment="Center" Appearance="Primary" Icon="PlugConnected24"
+                           Content="{x:Static robo:RoboText.AvatarConnect}" Command="{Binding ConnectCommand}" />
+            </Grid>
+        </Border>
+
+        <!-- loading -->
+        <StackPanel Visibility="{Binding LoadingVisibility}" Orientation="Horizontal" Margin="0,8,0,0">
+            <ui:ProgressRing IsIndeterminate="True" Width="22" Height="22" />
+            <TextBlock Text="{x:Static robo:RoboText.AvatarLoading}" Margin="12,0,0,0" VerticalAlignment="Center" Foreground="{DynamicResource RoboTextMutedBrush}" />
+        </StackPanel>
+
+        <!-- login missing or expired -->
+        <Border Visibility="{Binding ProblemVisibility}" Padding="20" CornerRadius="8"
+                Background="{DynamicResource RoboSurfaceBrush}" BorderBrush="{DynamicResource RoboWarningBrush}" BorderThickness="1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <ui:SymbolIcon Grid.Column="0" Symbol="Warning24" FontSize="28" Foreground="{DynamicResource RoboWarningBrush}" Margin="0,0,16,0" VerticalAlignment="Center" />
+                <TextBlock Grid.Column="1" Text="{Binding ProblemText}" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,16,0" Foreground="{DynamicResource RoboTextBrush}" />
+                <ui:Button Grid.Column="2" Icon="ArrowClockwise24" Content="{x:Static robo:RoboText.AvatarRetry}" Command="{Binding RefreshCommand}" VerticalAlignment="Center" />
+            </Grid>
+        </Border>
+
+        <!-- connected -->
+        <StackPanel Visibility="{Binding ReadyVisibility}">
+            <Border Padding="16" CornerRadius="8" Background="{DynamicResource RoboSurfaceBrush}" BorderBrush="{DynamicResource RoboBorderBrush}" BorderThickness="1">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Border Grid.Column="0" Width="56" Height="56" CornerRadius="28" Margin="0,0,14,0" ClipToBounds="True"
+                            Background="{DynamicResource RoboBgElevatedBrush}" BorderBrush="{DynamicResource RoboAccentBrush}" BorderThickness="2">
+                        <Ellipse>
+                            <Ellipse.Fill>
+                                <ImageBrush ImageSource="{Binding HeadshotUrl, TargetNullValue={x:Null}}" Stretch="UniformToFill" />
+                            </Ellipse.Fill>
+                        </Ellipse>
+                    </Border>
+                    <TextBlock Grid.Column="1" Text="{Binding SignedInText}" VerticalAlignment="Center" FontSize="15" FontWeight="SemiBold" Foreground="{DynamicResource RoboTextBrush}" TextTrimming="CharacterEllipsis" />
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                        <ui:Button Icon="Open24" Content="{x:Static robo:RoboText.AvatarOpenEditor}" Command="{Binding OpenEditorCommand}" Margin="0,0,8,0" />
+                        <ui:Button Icon="ArrowClockwise24" Content="{x:Static robo:RoboText.AvatarRefresh}" Command="{Binding RefreshCommand}" IsEnabled="{Binding IsIdle}" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <TextBlock Text="{x:Static robo:RoboText.AvatarSaveTitle}" Style="{StaticResource RoboSectionTitleWithDesc}" />
+            <TextBlock Margin="0,0,0,12" Text="{x:Static robo:RoboText.AvatarSaveDesc}" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" MaxWidth="360" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <ui:TextBox Grid.Column="0" PlaceholderText="{x:Static robo:RoboText.AvatarSaveName}" MaxLength="50"
+                            Text="{Binding NewOutfitName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <ui:Button Grid.Column="1" Margin="8,0,0,0" Appearance="Primary" Icon="Save24" VerticalAlignment="Stretch"
+                           Content="{x:Static robo:RoboText.AvatarSave}" Command="{Binding SaveCurrentCommand}" IsEnabled="{Binding IsIdle}" />
+            </Grid>
+
+            <TextBlock Text="{x:Static robo:RoboText.AvatarOutfitsTitle}" Style="{StaticResource RoboSectionTitleWithDesc}" />
+            <TextBlock Margin="0,0,0,12" Text="{x:Static robo:RoboText.AvatarOutfitsDesc}" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+
+            <Border Visibility="{Binding StatusVisibility}" Padding="12,10" CornerRadius="6" Margin="0,0,0,12" Background="{DynamicResource RoboAccentSoftBrush}">
+                <TextBlock Text="{Binding StatusText}" TextWrapping="Wrap">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Foreground" Value="{DynamicResource RoboTextBrush}" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding StatusIsError}" Value="True">
+                                    <Setter Property="Foreground" Value="{DynamicResource RoboDangerBrush}" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+            </Border>
+
+            <TextBlock Visibility="{Binding EmptyVisibility}" Text="{x:Static robo:RoboText.AvatarEmpty}" TextWrapping="Wrap" Foreground="{DynamicResource RoboTextMutedBrush}" />
+
+            <ItemsControl ItemsSource="{Binding Outfits}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Width="168" Margin="0,0,12,12" Padding="9" CornerRadius="8"
+                                Background="{DynamicResource RoboSurfaceBrush}" BorderBrush="{DynamicResource RoboBorderBrush}" BorderThickness="1">
+                            <StackPanel>
+                                <Border Height="150" CornerRadius="6" Background="{DynamicResource RoboBgElevatedBrush}">
+                                    <Image Source="{Binding ThumbnailUrl, TargetNullValue={x:Null}}" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" />
+                                </Border>
+                                <TextBlock Text="{Binding Name}" Margin="2,8,2,8" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"
+                                           ToolTip="{Binding Name}" Foreground="{DynamicResource RoboTextBrush}" />
+                                <ui:Button HorizontalAlignment="Stretch" Appearance="Primary" Icon="Checkmark24"
+                                           Content="{x:Static robo:RoboText.AvatarWear}"
+                                           Command="{Binding DataContext.WearCommand, RelativeSource={RelativeSource AncestorType=ui:UiPage}}"
+                                           CommandParameter="{Binding}"
+                                           IsEnabled="{Binding DataContext.IsIdle, RelativeSource={RelativeSource AncestorType=ui:UiPage}}" />
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </StackPanel>
+</ui:UiPage>
