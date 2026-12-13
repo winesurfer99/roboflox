@@ -72,8 +72,10 @@
   .hero { padding:72px 0 96px; border-bottom:2px solid var(--line); }
   .hero .wrap { display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center; }
   @media (max-width:920px){ .hero .wrap { grid-template-columns:1fr; } }
-  h1 { font:900 clamp(44px,6.4vw,80px)/.98 var(--head); letter-spacing:-.03em; margin:24px 0 20px; text-transform:none; }
-  h1 .hl { color:var(--black); background:var(--pink); padding:0 .12em; box-decoration-break:clone; -webkit-box-decoration-break:clone; }
+  h1 { font:900 clamp(44px,6.4vw,80px)/1.14 var(--head); letter-spacing:-.03em; margin:24px 0 20px; text-transform:none; }
+  h1 .hl { color:var(--black); padding:0 .14em; box-decoration-break:clone; -webkit-box-decoration-break:clone;
+    /* highlight kept inside its own line so it never covers the words above or below */
+    background:linear-gradient(to bottom, transparent 14%, var(--pink) 14%, var(--pink) 90%, transparent 90%); }
   .intro { font-size:19px; color:var(--dim); max-width:540px; margin:0 0 32px; }
   .intro b { color:var(--ink); }
   .row { display:flex; gap:18px; flex-wrap:wrap; align-items:center; }
@@ -96,7 +98,7 @@
   /* ---------- 01 how it fits ---------- */
   .flow { display:grid; grid-template-columns:1fr 60px 1fr 60px 1fr; align-items:stretch; }
   .flow .box { background:var(--panel); border:2px solid var(--line); border-radius:4px; padding:26px 24px; }
-  .flow .box h3 { font:800 20px var(--body); margin:12px 0 6px; }
+  .flow .box h3 { font:800 20px var(--body); margin:0 0 6px; }
   .flow .box p { color:var(--dim); margin:0; }
   .flow .box .code { font:600 12px var(--mono); color:var(--pink); }
   .flow .arrow { display:grid; place-items:center; color:var(--pink); font:900 28px var(--mono); }
@@ -137,9 +139,9 @@
   .get .side { border-left:3px solid var(--ink); background:var(--panel2); }
   @media (max-width:860px){ .get { grid-template-columns:1fr; } .get .side { border-left:none; border-top:3px solid var(--ink); } }
   .get h3 { font:900 30px var(--head); margin:0 0 8px; }
-  .steps { counter-reset:s; list-style:none; padding:0; margin:22px 0 28px; }
-  .steps li { counter-increment:s; display:grid; grid-template-columns:44px 1fr; gap:14px; margin:16px 0; }
-  .steps li::before { content:counter(s,decimal-leading-zero); font:800 15px var(--mono); color:var(--black); background:var(--pink); height:32px; display:grid; place-items:center; border-radius:2px; }
+  .steps { list-style:none; padding:0; margin:22px 0 28px; }
+  .steps li { display:grid; grid-template-columns:28px 1fr; gap:10px; margin:16px 0; }
+  .steps li::before { content:"▸"; font:900 20px/1.2 var(--mono); color:var(--pink); }
   .steps b { display:block; }
   .steps span { color:var(--dim); }
   .needs { list-style:none; padding:0; margin:14px 0 0; }
@@ -222,19 +224,16 @@
     </div>
     <div class="flow">
       <div class="box">
-        <span class="code">step_1 · fetch</span>
         <h3>Brings Roblox up to date</h3>
         <p>New version out? It downloads it straight from Roblox's own servers before you join.</p>
       </div>
       <div class="arrow" aria-hidden="true">→</div>
       <div class="box">
-        <span class="code">step_2 · dress up</span>
         <h3>Adds your touches</h3>
         <p>Your cursor, sounds, font and graphics picks are placed into your copy of Roblox on this PC.</p>
       </div>
       <div class="arrow" aria-hidden="true">→</div>
       <div class="box">
-        <span class="code">step_3 · hand over</span>
         <h3>Opens the game</h3>
         <p>Roblox starts and RoboFlox steps aside. It doesn't watch, read or change the game while you play.</p>
       </div>
@@ -361,11 +360,11 @@
     <div class="get">
       <div>
         <h3>Three moves</h3>
-        <ol class="steps">
+        <ul class="steps">
           <li><div><b>Grab RoboFlox.exe and open it.</b><span>Choose a language, click through the short setup. It installs inside your own user folder and drops icons on your desktop and in Start.</span></div></li>
           <li><div><b>Open the settings and pick your style.</b><span>Cursor, loading screen, sounds, graphics – then press Save.</span></div></li>
           <li><div><b>Hit Play on roblox.com.</b><span>RoboFlox takes it from there. The very first time it also downloads Roblox, so give it a minute.</span></div></li>
-        </ol>
+        </ul>
         <a class="btn" href="https://github.com/winesurfer99/roboflox/releases/latest/download/RoboFlox.exe">Get RoboFlox 1.0</a>
       </div>
       <div class="side">
